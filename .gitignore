@@ -1,0 +1,10 @@
+node_modules/
+.appium/
+.env
+.env.test
+.env.*.local
+playwright-report/
+test-results/
+reports/run-*/
+*.apk
+!.gitkeep

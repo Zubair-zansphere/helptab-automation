@@ -1,0 +1,36 @@
+{
+  "name": "helptab-automation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HelpTab unified automation framework (Playwright + Appium/UiAutomator2)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:list": "playwright test --list",
+    "test:api": "playwright test --project=helptab-api",
+    "test:customer": "playwright test --project=helptab-customer-android",
+    "test:customer:smoke": "playwright test --project=helptab-customer-android --grep @smoke",
+    "test:customer:sanity": "playwright test --project=helptab-customer-android --grep @sanity",
+    "test:customer:regression": "playwright test --project=helptab-customer-android --grep @regression",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:e2e": "playwright test --project=helptab-e2e",
+    "appium": "appium --port 4723 --allow-insecure uiautomator2:adb_shell",
+    "appium:setup": "appium driver install uiautomator2 || appium driver update uiautomator2",
+    "mock:razorpay": "node tools/razorpay-mock/server.mjs",
+    "report": "playwright show-report playwright-report/helptab",
+    "emulator:prepare": "bash tools/prepare-emulator.sh",
+    "report:traceability": "node tools/build-traceability.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "appium": "^4.1.0",
+    "dotenv": "^16.6.1",
+    "exceljs": "^4.4.0",
+    "pg": "^8.23.1",
+    "typescript": "^5.9.3",
+    "webdriverio": "^9.32.0",
+    "zod": "^3.25.76"
+  }
+}
